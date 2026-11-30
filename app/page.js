@@ -46,7 +46,7 @@ export default function Home() {
       <header
         style={{
           borderBottom: "1px solid rgba(96,165,250,.18)",
-          background: "rgba(5,8,22,.9)",
+          background: "rgba(5,8,22,.96)",
           position: "sticky",
           top: 0,
           zIndex: 10,
@@ -64,7 +64,7 @@ export default function Home() {
             flexWrap: "wrap",
           }}
         >
-          <a href="#" style={{ fontSize: 25, fontWeight: 900 }}>
+          <a href="/" style={{ fontSize: 25, fontWeight: 900 }}>
             <span className="gradient-text">ONE POST</span>
           </a>
 
@@ -72,11 +72,17 @@ export default function Home() {
             <a href="#features">Features</a>
             <a href="#platforms">Platforms</a>
             <a href="#how-it-works">How it works</a>
+            <a href="/dashboard">Dashboard</a>
           </div>
 
-          <a href="#get-started" className="btn btn-primary">
-            Get Started
-          </a>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+            <a href="/login" className="btn">
+              Login
+            </a>
+            <a href="/signup" className="btn btn-primary">
+              Get Started
+            </a>
+          </div>
         </nav>
       </header>
 
@@ -137,11 +143,11 @@ export default function Home() {
             flexWrap: "wrap",
           }}
         >
-          <a href="#features" className="btn btn-primary">
-            Explore Features →
+          <a href="/signup" className="btn btn-primary">
+            Get Started Free →
           </a>
-          <a href="#how-it-works" className="btn">
-            How It Works
+          <a href="/dashboard" className="btn">
+            Open Dashboard →
           </a>
         </div>
 
@@ -171,10 +177,7 @@ export default function Home() {
             {platforms.map((platform) => (
               <div
                 key={platform.name}
-                style={{
-                  minWidth: 85,
-                  textAlign: "center",
-                }}
+                style={{ minWidth: 85, textAlign: "center" }}
               >
                 <div
                   style={{
@@ -219,10 +222,7 @@ export default function Home() {
           }}
         >
           {features.map((feature) => (
-            <article
-              key={feature.title}
-              className="card"
-            >
+            <article key={feature.title} className="card">
               <div style={{ fontSize: 35, marginBottom: 14 }}>
                 {feature.icon}
               </div>
@@ -296,7 +296,10 @@ export default function Home() {
             ["03", "Publish", "Select supported platforms and publish after authorization."],
           ].map(([number, title, description]) => (
             <div className="card" key={number}>
-              <span className="gradient-text" style={{ fontSize: 30, fontWeight: 900 }}>
+              <span
+                className="gradient-text"
+                style={{ fontSize: 30, fontWeight: 900 }}
+              >
                 {number}
               </span>
               <h3 style={{ marginTop: 12 }}>{title}</h3>
@@ -325,8 +328,14 @@ export default function Home() {
           <h2 style={{ fontSize: 32, marginBottom: 12 }}>
             Start Your ONE POST Journey
           </h2>
-          <p style={{ color: "var(--text-muted)" }}>
+          <p style={{ color: "var(--text-muted)", marginBottom: 25 }}>
             One Upload. Multiple Platforms.
+          </p>
+          <a href="/signup" className="btn btn-primary">
+            Create Your Account →
+          </a>
+          <p style={{ marginTop: 18 }}>
+            <a href="/dashboard">Open Dashboard</a>
           </p>
         </div>
       </section>
@@ -347,4 +356,5 @@ export default function Home() {
       </footer>
     </main>
   );
-}
+  }
+    
