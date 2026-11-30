@@ -1,0 +1,350 @@
+
+const platforms = [
+  { name: "TikTok", icon: "♪", color: "#25F4EE" },
+  { name: "Instagram", icon: "◎", color: "#E879F9" },
+  { name: "YouTube", icon: "▶", color: "#FF4444" },
+  { name: "Facebook", icon: "f", color: "#60A5FA" },
+  { name: "LinkedIn", icon: "in", color: "#38BDF8" },
+];
+
+const features = [
+  {
+    icon: "📸",
+    title: "Image Upload",
+    description: "Upload and manage your images from one place.",
+  },
+  {
+    icon: "🎬",
+    title: "Video Upload",
+    description: "Manage your video content in one dashboard.",
+  },
+  {
+    icon: "🗂️",
+    title: "Media Gallery",
+    description: "Keep your images and videos organized.",
+  },
+  {
+    icon: "📅",
+    title: "Post Scheduling",
+    description: "Plan your social media content in advance.",
+  },
+  {
+    icon: "✍️",
+    title: "Caption Editor",
+    description: "Prepare captions and hashtags for your posts.",
+  },
+  {
+    icon: "📊",
+    title: "Post History",
+    description: "Keep track of your publishing activity.",
+  },
+];
+
+export default function Home() {
+  return (
+    <main style={{ overflow: "hidden" }}>
+      <header
+        style={{
+          borderBottom: "1px solid rgba(96,165,250,.18)",
+          background: "rgba(5,8,22,.9)",
+          position: "sticky",
+          top: 0,
+          zIndex: 10,
+          backdropFilter: "blur(15px)",
+        }}
+      >
+        <nav
+          className="container"
+          style={{
+            minHeight: 76,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 16,
+            flexWrap: "wrap",
+          }}
+        >
+          <a href="#" style={{ fontSize: 25, fontWeight: 900 }}>
+            <span className="gradient-text">ONE POST</span>
+          </a>
+
+          <div style={{ display: "flex", gap: 18, flexWrap: "wrap" }}>
+            <a href="#features">Features</a>
+            <a href="#platforms">Platforms</a>
+            <a href="#how-it-works">How it works</a>
+          </div>
+
+          <a href="#get-started" className="btn btn-primary">
+            Get Started
+          </a>
+        </nav>
+      </header>
+
+      <section
+        className="container"
+        style={{
+          paddingTop: 90,
+          paddingBottom: 85,
+          textAlign: "center",
+        }}
+      >
+        <div
+          style={{
+            display: "inline-block",
+            padding: "8px 16px",
+            border: "1px solid rgba(96,165,250,.3)",
+            borderRadius: 30,
+            color: "#67E8F9",
+            marginBottom: 25,
+          }}
+        >
+          ✦ YOUR SOCIAL MEDIA WORKSPACE
+        </div>
+
+        <h1
+          style={{
+            fontSize: "clamp(42px, 8vw, 76px)",
+            fontWeight: 900,
+            lineHeight: 1.12,
+            maxWidth: 850,
+            margin: "0 auto 24px",
+          }}
+        >
+          One Upload.
+          <br />
+          <span className="gradient-text">
+            Multiple Platforms.
+          </span>
+        </h1>
+
+        <p
+          style={{
+            color: "var(--text-muted)",
+            maxWidth: 620,
+            margin: "0 auto 32px",
+            fontSize: 17,
+          }}
+        >
+          Create, organize and manage your social media
+          content from one powerful dashboard.
+        </p>
+
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            gap: 14,
+            flexWrap: "wrap",
+          }}
+        >
+          <a href="#features" className="btn btn-primary">
+            Explore Features →
+          </a>
+          <a href="#how-it-works" className="btn">
+            How It Works
+          </a>
+        </div>
+
+        <div
+          style={{
+            margin: "55px auto 0",
+            maxWidth: 850,
+            padding: 25,
+            borderRadius: 24,
+            border: "1px solid var(--border)",
+            background:
+              "linear-gradient(135deg, rgba(37,99,235,.15), rgba(147,51,234,.15))",
+          }}
+        >
+          <p style={{ color: "#A5B4FC", marginBottom: 20 }}>
+            CONNECT YOUR SOCIAL PLATFORMS
+          </p>
+
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              flexWrap: "wrap",
+              gap: 25,
+            }}
+          >
+            {platforms.map((platform) => (
+              <div
+                key={platform.name}
+                style={{
+                  minWidth: 85,
+                  textAlign: "center",
+                }}
+              >
+                <div
+                  style={{
+                    fontSize: 34,
+                    fontWeight: 900,
+                    color: platform.color,
+                  }}
+                >
+                  {platform.icon}
+                </div>
+                <div style={{ fontSize: 13 }}>
+                  {platform.name}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="features"
+        className="container"
+        style={{ paddingTop: 65, paddingBottom: 75 }}
+      >
+        <div style={{ textAlign: "center", marginBottom: 38 }}>
+          <p className="gradient-text" style={{ fontWeight: 800 }}>
+            POWERFUL FEATURES
+          </p>
+          <h2 style={{ fontSize: 34, marginTop: 10 }}>
+            Everything in One Place
+          </h2>
+          <p style={{ color: "var(--text-muted)", marginTop: 10 }}>
+            Manage your content with a simple workflow.
+          </p>
+        </div>
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
+            gap: 18,
+          }}
+        >
+          {features.map((feature) => (
+            <article
+              key={feature.title}
+              className="card"
+            >
+              <div style={{ fontSize: 35, marginBottom: 14 }}>
+                {feature.icon}
+              </div>
+              <h3 style={{ fontSize: 19, marginBottom: 8 }}>
+                {feature.title}
+              </h3>
+              <p style={{ color: "var(--text-muted)", fontSize: 14 }}>
+                {feature.description}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section
+        id="platforms"
+        className="container"
+        style={{ paddingTop: 65, paddingBottom: 75 }}
+      >
+        <div className="card" style={{ textAlign: "center" }}>
+          <h2 style={{ fontSize: 30, marginBottom: 15 }}>
+            Your Platforms. One Workspace.
+          </h2>
+          <p style={{ color: "var(--text-muted)", marginBottom: 25 }}>
+            Connect supported social media accounts using official APIs.
+          </p>
+
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              flexWrap: "wrap",
+              gap: 12,
+            }}
+          >
+            {platforms.map((platform) => (
+              <span
+                key={platform.name}
+                style={{
+                  padding: "10px 16px",
+                  borderRadius: 30,
+                  border: "1px solid var(--border)",
+                }}
+              >
+                {platform.icon} {platform.name}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="how-it-works"
+        className="container"
+        style={{ paddingTop: 55, paddingBottom: 75 }}
+      >
+        <h2 style={{ textAlign: "center", fontSize: 32, marginBottom: 30 }}>
+          How ONE POST Works
+        </h2>
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))",
+            gap: 18,
+          }}
+        >
+          {[
+            ["01", "Upload", "Choose your image or video."],
+            ["02", "Customize", "Prepare captions and hashtags."],
+            ["03", "Publish", "Select supported platforms and publish after authorization."],
+          ].map(([number, title, description]) => (
+            <div className="card" key={number}>
+              <span className="gradient-text" style={{ fontSize: 30, fontWeight: 900 }}>
+                {number}
+              </span>
+              <h3 style={{ marginTop: 12 }}>{title}</h3>
+              <p style={{ color: "var(--text-muted)", marginTop: 8 }}>
+                {description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section
+        id="get-started"
+        className="container"
+        style={{ paddingTop: 35, paddingBottom: 85 }}
+      >
+        <div
+          className="card"
+          style={{
+            textAlign: "center",
+            padding: "45px 20px",
+            background:
+              "linear-gradient(120deg, rgba(37,99,235,.2), rgba(147,51,234,.2))",
+          }}
+        >
+          <h2 style={{ fontSize: 32, marginBottom: 12 }}>
+            Start Your ONE POST Journey
+          </h2>
+          <p style={{ color: "var(--text-muted)" }}>
+            One Upload. Multiple Platforms.
+          </p>
+        </div>
+      </section>
+
+      <footer
+        style={{
+          borderTop: "1px solid var(--border)",
+          padding: "28px 12px",
+          textAlign: "center",
+          color: "var(--text-muted)",
+          fontSize: 13,
+        }}
+      >
+        <p>© {new Date().getFullYear()} ONE POST. All rights reserved.</p>
+        <p style={{ marginTop: 6 }}>
+          One Upload. Multiple Platforms.
+        </p>
+      </footer>
+    </main>
+  );
+}
