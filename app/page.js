@@ -33,7 +33,7 @@ export default function Home() {
           </div>
           <div className="nav-actions">
             <a className="btn btn-quiet" href="/login">Log in</a>
-            <a className="btn btn-primary" href="/signup">Get started</a>
+            <a className="btn btn-primary" href="/upload">Create post</a>
           </div>
         </nav>
       </header>
@@ -44,7 +44,7 @@ export default function Home() {
           <h1>One place for<br /><span className="gradient-text">every post.</span></h1>
           <p className="hero-lead">Create one post and prepare it for all your social channels from a single workspace. Plan, customize and organize your content with ONE POST.</p>
           <div className="hero-actions">
-            <a className="btn btn-primary btn-large" href="/signup">Create your free account <span>→</span></a>
+            <a className="btn btn-primary btn-large" href="/upload">Create your first post <span>→</span></a>
             <a className="text-link" href="#features">Explore features <span>↓</span></a>
           </div>
           <div className="hero-note"><span>✦</span> One upload. Multiple platforms. One workspace.</div>
@@ -92,7 +92,7 @@ export default function Home() {
         <div className="steps-grid"><div className="step-card"><b>01</b><h3>Prepare</h3><p>Add your media and shape your post.</p></div><div className="step-card"><b>02</b><h3>Customize</h3><p>Write a caption and choose one or more platforms.</p></div><div className="step-card"><b>03</b><h3>Manage</h3><p>Review your plan and publish when official integrations are available.</p></div></div>
       </div></section>
 
-      <section className="cta-section container"><div className="cta-card"><div className="eyebrow">YOUR NEXT POST STARTS HERE</div><h2>Make room for<br /><span className="gradient-text">more creativity.</span></h2><p>Set up your ONE POST workspace and get your content organized.</p><a className="btn btn-primary btn-large" href="/signup">Get started for free <span>→</span></a></div></section>
+      <section className="cta-section container"><div className="cta-card"><div className="eyebrow">YOUR NEXT POST STARTS HERE</div><h2>Make room for<br /><span className="gradient-text">more creativity.</span></h2><p>Set up your ONE POST workspace and get your content organized.</p><a className="btn btn-primary btn-large" href="/upload">Open post composer <span>→</span></a></div></section>
 
       <footer className="site-footer"><div className="container footer-inner"><a className="brand" href="/"><span>ONE</span> POST</a><p>One Upload. Multiple Platforms.</p><small>© {new Date().getFullYear()} ONE POST. All rights reserved.</small></div></footer>
     </main>
