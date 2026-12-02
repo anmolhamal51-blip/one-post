@@ -1,4 +1,3 @@
-
 const platforms = [
   { name: "TikTok", icon: "♪", color: "#25F4EE" },
   { name: "Instagram", icon: "◎", color: "#E879F9" },
@@ -8,399 +7,82 @@ const platforms = [
 ];
 
 const features = [
-  { icon: "📸", title: "Image Upload", description: "Upload and organize your images in one workspace." },
-  { icon: "🎬", title: "Video Upload", description: "Prepare videos for your connected social platforms." },
-  { icon: "🗂️", title: "Media Gallery", description: "Keep your images and videos organized." },
-  { icon: "📅", title: "Post Scheduling", description: "Plan posts for supported platforms." },
-  { icon: "✍️", title: "Caption & Hashtags", description: "Prepare captions and relevant hashtags." },
-  { icon: "📊", title: "Post History", description: "Review your publishing activity." },
-  { icon: "🚀", title: "Boost Views Tools", description: "Get content ideas, hashtag tips and posting-time suggestions. No fake views." },
-  { icon: "💎", title: "Credit System", description: "Track your available credits and usage." },
-];
-
-const creditRules = [
-  ["New signup bonus", "70 Credits"],
-  ["Daily free credits", "50 Credits"],
-  ["First day total", "120 Credits"],
-  ["One platform video upload", "10 Credits"],
-];
-
-const plans = [
-  {
-    name: "Free",
-    description: "Start creating and managing content.",
-    features: ["Daily free credits", "Basic dashboard", "Content preparation"],
-  },
-  {
-    name: "Pro",
-    description: "For creators who need more tools.",
-    features: ["Higher credit allowance", "Advanced planning", "Growth suggestions"],
-  },
-  {
-    name: "Business",
-    description: "For teams and growing businesses.",
-    features: ["Business workspace", "Team tools (planned)", "Advanced reports (planned)"],
-  },
+  ["📸", "Media Library", "Keep your creative assets organized in one workspace."],
+  ["🎬", "Post Composer", "Prepare images, videos, captions and hashtags."],
+  ["📅", "Content Calendar", "Plan upcoming content and publishing dates."],
+  ["✍️", "Caption Studio", "Draft captions and discover relevant hashtag ideas."],
+  ["📊", "Performance Overview", "Review publishing activity and available insights."],
+  ["💎", "Credit Wallet", "See your credit balance and usage once enabled."],
 ];
 
 export default function Home() {
   return (
-    <main style={{ overflow: "hidden" }}>
-      <header style={{
-        borderBottom: "1px solid rgba(96,165,250,.18)",
-        background: "rgba(5,8,22,.96)",
-        position: "sticky",
-        top: 0,
-        zIndex: 10,
-        backdropFilter: "blur(15px)",
-      }}>
-        <nav className="container" style={{
-          minHeight: 76,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 16,
-          flexWrap: "wrap",
-        }}>
-          <a href="/" style={{ fontSize: 25, fontWeight: 900 }}>
-            <span className="gradient-text">ONE POST</span>
-          </a>
-
-          <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+    <main>
+      <header className="site-header">
+        <nav className="container nav">
+          <a className="brand" href="/"><span>ONE</span> POST</a>
+          <div className="nav-links">
             <a href="#features">Features</a>
             <a href="#platforms">Platforms</a>
-            <a href="#credits">Credits</a>
-            <a href="#boost">Boost Views</a>
-            <a href="#plans">Plans</a>
-            <a href="/dashboard">Dashboard</a>
+            <a href="#how">How it works</a>
           </div>
-
-          <div style={{ display: "flex", gap: 10 }}>
-            <a href="/login" className="btn">Login</a>
-            <a href="/signup" className="btn btn-primary">Get Started</a>
+          <div className="nav-actions">
+            <a className="btn btn-quiet" href="/login">Log in</a>
+            <a className="btn btn-primary" href="/signup">Get started</a>
           </div>
         </nav>
       </header>
 
-      <section className="container" style={{
-        paddingTop: 90,
-        paddingBottom: 85,
-        textAlign: "center",
-      }}>
-        <div style={{
-          display: "inline-block",
-          padding: "8px 16px",
-          border: "1px solid rgba(96,165,250,.3)",
-          borderRadius: 30,
-          color: "#67E8F9",
-          marginBottom: 25,
-        }}>
-          ✦ YOUR ALL-IN-ONE SOCIAL WORKSPACE
+      <section className="hero container">
+        <div className="hero-copy">
+          <div className="eyebrow"><span className="pulse-dot" /> YOUR SOCIAL CONTENT WORKSPACE</div>
+          <h1>One place for<br /><span className="gradient-text">every post.</span></h1>
+          <p className="hero-lead">Plan, prepare and organize your social content with a calmer, clearer workflow. Create once, then manage your publishing process from ONE POST.</p>
+          <div className="hero-actions">
+            <a className="btn btn-primary btn-large" href="/signup">Create your free account <span>→</span></a>
+            <a className="text-link" href="#features">Explore features <span>↓</span></a>
+          </div>
+          <div className="hero-note"><span>✦</span> Built for creators, teams and growing brands</div>
         </div>
-
-        <h1 style={{
-          fontSize: "clamp(42px, 8vw, 76px)",
-          fontWeight: 900,
-          lineHeight: 1.12,
-          maxWidth: 850,
-          margin: "0 auto 24px",
-        }}>
-          One Upload.
-          <br />
-          <span className="gradient-text">Multiple Platforms.</span>
-        </h1>
-
-        <p style={{
-          color: "var(--text-muted)",
-          maxWidth: 620,
-          margin: "0 auto 32px",
-          fontSize: 17,
-        }}>
-          Prepare, organize and manage your social media content
-          from one powerful workspace.
-        </p>
-
-        <div style={{
-          display: "flex",
-          justifyContent: "center",
-          gap: 14,
-          flexWrap: "wrap",
-        }}>
-          <a href="/signup" className="btn btn-primary">Start Free →</a>
-          <a href="/dashboard" className="btn">Open Dashboard →</a>
-        </div>
-
-        <div style={{
-          margin: "55px auto 0",
-          maxWidth: 850,
-          padding: 25,
-          borderRadius: 24,
-          border: "1px solid var(--border)",
-          background: "linear-gradient(135deg, rgba(37,99,235,.15), rgba(147,51,234,.15))",
-        }}>
-          <p style={{ color: "#A5B4FC", marginBottom: 20 }}>
-            YOUR SOCIAL PLATFORMS
-          </p>
-          <div style={{
-            display: "flex",
-            justifyContent: "center",
-            flexWrap: "wrap",
-            gap: 25,
-          }}>
-            {platforms.map((platform) => (
-              <div key={platform.name} style={{ minWidth: 85, textAlign: "center" }}>
-                <div style={{
-                  fontSize: 34,
-                  fontWeight: 900,
-                  color: platform.color,
-                }}>
-                  {platform.icon}
-                </div>
-                <div style={{ fontSize: 13 }}>{platform.name}</div>
+        <div className="hero-visual" aria-label="ONE POST workspace preview">
+          <div className="orb orb-one" /><div className="orb orb-two" />
+          <div className="preview-window">
+            <div className="preview-top"><div className="window-dots"><i /><i /><i /></div><span>ONE POST / WORKSPACE</span><b>•••</b></div>
+            <div className="preview-body">
+              <aside className="preview-sidebar"><div className="mini-brand">OP</div><span className="side-active">▦</span><span>▣</span><span>◷</span><span>⚙</span></aside>
+              <div className="preview-main">
+                <div className="preview-heading"><div><small>YOUR OVERVIEW</small><h3>Good things are<br />ready to publish.</h3></div><div className="avatar">OP</div></div>
+                <div className="preview-stats"><div><small>Draft posts</small><strong>08</strong></div><div><small>Scheduled</small><strong>04</strong></div></div>
+                <div className="preview-post"><div className="post-thumb">✦</div><div><b>Summer collection</b><small>Draft · Updated recently</small></div><span className="status-pill">Draft</span></div>
+                <div className="preview-post"><div className="post-thumb thumb-purple">◈</div><div><b>Behind the scenes</b><small>Planning · Social campaign</small></div><span className="status-pill status-blue">Plan</span></div>
               </div>
-            ))}
-          </div>
-          <p style={{ color: "var(--text-muted)", fontSize: 12, marginTop: 18 }}>
-            Publishing availability depends on each platform's official API and account permissions.
-          </p>
-        </div>
-      </section>
-
-      <section id="features" className="container" style={{
-        paddingTop: 65,
-        paddingBottom: 75,
-      }}>
-        <div style={{ textAlign: "center", marginBottom: 38 }}>
-          <p className="gradient-text" style={{ fontWeight: 800 }}>POWERFUL FEATURES</p>
-          <h2 style={{ fontSize: 34, marginTop: 10 }}>Everything in One Place</h2>
-          <p style={{ color: "var(--text-muted)", marginTop: 10 }}>
-            Your content workflow, organized in one workspace.
-          </p>
-        </div>
-
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
-          gap: 18,
-        }}>
-          {features.map((feature) => (
-            <article key={feature.title} className="card">
-              <div style={{ fontSize: 35, marginBottom: 14 }}>{feature.icon}</div>
-              <h3 style={{ fontSize: 19, marginBottom: 8 }}>{feature.title}</h3>
-              <p style={{ color: "var(--text-muted)", fontSize: 14 }}>
-                {feature.description}
-              </p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="credits" className="container" style={{
-        paddingTop: 55,
-        paddingBottom: 75,
-      }}>
-        <div className="card" style={{
-          background: "linear-gradient(120deg, rgba(37,99,235,.18), rgba(147,51,234,.18))",
-        }}>
-          <div style={{ textAlign: "center", marginBottom: 28 }}>
-            <p className="gradient-text" style={{ fontWeight: 800 }}>ONE POST REWARDS</p>
-            <h2 style={{ fontSize: 32, marginTop: 10 }}>Free Daily Credits</h2>
-            <p style={{ color: "var(--text-muted)", marginTop: 10 }}>
-              Start with free credits and track your usage.
-            </p>
-          </div>
-
-          <div style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
-            gap: 14,
-          }}>
-            {creditRules.map(([label, amount]) => (
-              <div key={label} style={{
-                border: "1px solid var(--border)",
-                borderRadius: 16,
-                padding: 20,
-                textAlign: "center",
-                background: "rgba(5,8,22,.45)",
-              }}>
-                <p style={{ color: "var(--text-muted)", fontSize: 14 }}>{label}</p>
-                <h3 className="gradient-text" style={{ fontSize: 27, marginTop: 8 }}>
-                  {amount}
-                </h3>
-              </div>
-            ))}
-          </div>
-
-          <p style={{
-            color: "var(--text-muted)",
-            textAlign: "center",
-            fontSize: 13,
-            marginTop: 20,
-          }}>
-            Proposed credit rules. Actual credit deduction will work after secure database integration.
-          </p>
-          <div style={{ textAlign: "center", marginTop: 22 }}>
-            <a href="/signup" className="btn btn-primary">Create Free Account →</a>
-          </div>
-        </div>
-      </section>
-
-      <section id="boost" className="container" style={{
-        paddingTop: 45,
-        paddingBottom: 75,
-      }}>
-        <div className="card" style={{ textAlign: "center" }}>
-          <div style={{ fontSize: 42 }}>🚀</div>
-          <h2 style={{ fontSize: 30, marginTop: 12 }}>Boost Your Content Reach</h2>
-          <p style={{
-            color: "var(--text-muted)",
-            maxWidth: 650,
-            margin: "12px auto 22px",
-          }}>
-            Improve your content strategy with hashtag ideas, caption tips,
-            posting-time suggestions and performance tracking.
-          </p>
-          <p style={{ color: "var(--text-muted)", fontSize: 13 }}>
-            No fake views, bots or guaranteed engagement. Real reach depends on your content and audience.
-          </p>
-          <div style={{ marginTop: 24 }}>
-            <a href="/dashboard" className="btn btn-primary">Explore Dashboard →</a>
-          </div>
-        </div>
-      </section>
-
-      <section id="platforms" className="container" style={{
-        paddingTop: 45,
-        paddingBottom: 75,
-      }}>
-        <div className="card" style={{ textAlign: "center" }}>
-          <h2 style={{ fontSize: 30, marginBottom: 15 }}>
-            Your Platforms. One Workspace.
-          </h2>
-          <p style={{ color: "var(--text-muted)", marginBottom: 25 }}>
-            Connect supported accounts through official authorization.
-          </p>
-          <div style={{
-            display: "flex",
-            justifyContent: "center",
-            flexWrap: "wrap",
-            gap: 12,
-          }}>
-            {platforms.map((platform) => (
-              <span key={platform.name} style={{
-                padding: "10px 16px",
-                borderRadius: 30,
-                border: "1px solid var(--border)",
-              }}>
-                {platform.icon} {platform.name}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="plans" className="container" style={{
-        paddingTop: 45,
-        paddingBottom: 75,
-      }}>
-        <div style={{ textAlign: "center", marginBottom: 32 }}>
-          <p className="gradient-text" style={{ fontWeight: 800 }}>SIMPLE PLANS</p>
-          <h2 style={{ fontSize: 32, marginTop: 10 }}>Choose Your Workspace</h2>
-          <p style={{ color: "var(--text-muted)", marginTop: 10 }}>
-            Plan preview — subscriptions and payments are not active yet.
-          </p>
-        </div>
-
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-          gap: 18,
-        }}>
-          {plans.map((plan) => (
-            <div key={plan.name} className="card">
-              <h3 style={{ fontSize: 23 }}>{plan.name}</h3>
-              <p style={{ color: "var(--text-muted)", marginTop: 8 }}>
-                {plan.description}
-              </p>
-              <ul style={{ paddingLeft: 20, marginTop: 18 }}>
-                {plan.features.map((item) => (
-                  <li key={item} style={{ marginBottom: 10 }}>{item}</li>
-                ))}
-              </ul>
-              <a href="/signup" className="btn" style={{
-                display: "inline-block",
-                marginTop: 12,
-              }}>
-                Get Started
-              </a>
             </div>
-          ))}
+            <div className="preview-caption">Workspace concept preview · Sample data</div>
+          </div>
         </div>
       </section>
 
-      <section id="how-it-works" className="container" style={{
-        paddingTop: 45,
-        paddingBottom: 75,
-      }}>
-        <h2 style={{ textAlign: "center", fontSize: 32, marginBottom: 30 }}>
-          How ONE POST Works
-        </h2>
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))",
-          gap: 18,
-        }}>
-          {[
-            ["01", "Upload", "Choose your image or video."],
-            ["02", "Customize", "Prepare captions and hashtags."],
-            ["03", "Publish", "Select authorized platforms and publish."],
-          ].map(([number, title, description]) => (
-            <div className="card" key={number}>
-              <span className="gradient-text" style={{ fontSize: 30, fontWeight: 900 }}>
-                {number}
-              </span>
-              <h3 style={{ marginTop: 12 }}>{title}</h3>
-              <p style={{ color: "var(--text-muted)", marginTop: 8 }}>{description}</p>
-            </div>
-          ))}
+      <section className="platform-strip" id="platforms">
+        <div className="container platform-inner">
+          <p>DESIGNED AROUND YOUR SOCIAL WORKFLOW</p>
+          <div className="platform-list">{platforms.map((p) => <span key={p.name}><b style={{color:p.color}}>{p.icon}</b>{p.name}</span>)}</div>
+          <small>Account connections and publishing depend on each platform’s official API and approval.</small>
         </div>
       </section>
 
-      <section id="get-started" className="container" style={{
-        paddingTop: 35,
-        paddingBottom: 85,
-      }}>
-        <div className="card" style={{
-          textAlign: "center",
-          padding: "45px 20px",
-          background: "linear-gradient(120deg, rgba(37,99,235,.2), rgba(147,51,234,.2))",
-        }}>
-          <h2 style={{ fontSize: 32, marginBottom: 12 }}>
-            Start Your ONE POST Journey
-          </h2>
-          <p style={{ color: "var(--text-muted)", marginBottom: 25 }}>
-            One Upload. Multiple Platforms.
-          </p>
-          <a href="/signup" className="btn btn-primary">
-            Create Your Account →
-          </a>
-          <p style={{ marginTop: 18 }}>
-            <a href="/dashboard">Open Dashboard</a>
-          </p>
-        </div>
+      <section className="section container" id="features">
+        <div className="section-heading"><div><div className="eyebrow">A BETTER WAY TO CREATE</div><h2>Everything starts<br />with <span className="gradient-text">one workspace.</span></h2></div><p>Keep the busywork together, so you can spend more time making content your audience loves.</p></div>
+        <div className="feature-grid">{features.map(([icon,title,desc],i) => <article className="feature-card" key={title}><div className="feature-icon">{icon}</div><span className="feature-number">0{i+1}</span><h3>{title}</h3><p>{desc}</p></article>)}</div>
       </section>
 
-      <footer style={{
-        borderTop: "1px solid var(--border)",
-        padding: "28px 12px",
-        textAlign: "center",
-        color: "var(--text-muted)",
-        fontSize: 13,
-      }}>
-        <p>© {new Date().getFullYear()} ONE POST. All rights reserved.</p>
-        <p style={{ marginTop: 6 }}>One Upload. Multiple Platforms.</p>
-      </footer>
+      <section className="section workflow-section" id="how"><div className="container">
+        <div className="section-heading centered"><div><div className="eyebrow">SIMPLE BY DESIGN</div><h2>From idea to <span className="gradient-text">publish.</span></h2></div><p>A clear workflow helps you stay organized at every step.</p></div>
+        <div className="steps-grid"><div className="step-card"><b>01</b><h3>Prepare</h3><p>Add your media and shape your post.</p></div><div className="step-card"><b>02</b><h3>Customize</h3><p>Write a caption and choose your platforms.</p></div><div className="step-card"><b>03</b><h3>Manage</h3><p>Review your plan and publish when integrations are available.</p></div></div>
+      </div></section>
+
+      <section className="cta-section container"><div className="cta-card"><div className="eyebrow">YOUR NEXT POST STARTS HERE</div><h2>Make room for<br /><span className="gradient-text">more creativity.</span></h2><p>Set up your ONE POST workspace and get your content organized.</p><a className="btn btn-primary btn-large" href="/signup">Get started for free <span>→</span></a></div></section>
+
+      <footer className="site-footer"><div className="container footer-inner"><a className="brand" href="/"><span>ONE</span> POST</a><p>One Upload. Multiple Platforms.</p><small>© {new Date().getFullYear()} ONE POST. All rights reserved.</small></div></footer>
     </main>
   );
-   }
-  
+}
