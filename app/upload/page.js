@@ -26,7 +26,27 @@ const defaultRatio = {
   Snapchat: "9:16",
 };
 
-const ratioOptions = ["9:16", "16:9", "1:1", "4:5", "2:3"];
+const ratioOptions = {
+  Instagram: ["9:16", "4:5", "1:1", "16:9"],
+  TikTok: ["9:16", "1:1", "16:9"],
+  YouTube: ["9:16", "16:9", "1:1"],
+  Facebook: ["9:16", "4:5", "1:1", "16:9"],
+  LinkedIn: ["16:9", "1:1", "4:5", "9:16"],
+  Pinterest: ["2:3", "9:16", "1:1"],
+  X: ["16:9", "1:1", "9:16"],
+  Threads: ["9:16", "4:5", "1:1"],
+  Snapchat: ["9:16"],
+};
+
+const ratioLabel = (platform, ratio) => {
+  if (platform === "YouTube" && ratio === "9:16") return "YouTube Shorts · 9:16 Vertical";
+  if (platform === "YouTube" && ratio === "16:9") return "YouTube Long Video · 16:9 Landscape";
+  if (ratio === "9:16") return "9:16 · Vertical";
+  if (ratio === "16:9") return "16:9 · Landscape";
+  if (ratio === "1:1") return "1:1 · Square";
+  if (ratio === "4:5") return "4:5 · Portrait";
+  return "2:3 · Pinterest Pin";
+};
 
 const blankDrafts = Object.fromEntries(platforms.map((p) => [p.name, { title: "", caption: "", hashtags: "", ratio: defaultRatio[p.name] }]));
 
@@ -142,10 +162,10 @@ export default function CreatePostPage() {
                       <div className="draft-fields">
                         <label>Video aspect ratio
                           <select value={drafts[p.name].ratio || defaultRatio[p.name]} onChange={(e) => updateDraft(p.name, "ratio", e.target.value)}>
-                            {ratioOptions.map((ratio) => <option key={ratio} value={ratio}>{ratio}{ratio === "9:16" ? " · Vertical" : ratio === "16:9" ? " · Landscape" : ratio === "1:1" ? " · Square" : ratio === "4:5" ? " · Portrait" : " · Pin"}</option>)}
+                            {(ratioOptions[p.name] || ratioOptions.Instagram).map((ratio) => <option key={ratio} value={ratio}>{ratioLabel(p.name, ratio)}</option>)}
                           </select>
                         </label>
-                        <div className="field-foot">Suggested for {p.name}: {defaultRatio[p.name]}. Choose a different ratio if your content needs it. This sets your preference; it does not crop or convert the video yet.</div>
+                        <div className="field-foot">{p.name === "YouTube" ? "Choose Shorts for vertical 9:16 or Long Video for landscape 16:9." : `Suggested for ${p.name}: ${defaultRatio[p.name]}. Choose a different supported format if needed.`} Ratio selection is a preparation setting only; automatic cropping or video conversion is not connected yet.</div>
                         <label>Post title<input value={drafts[p.name].title} onChange={(e) => updateDraft(p.name, "title", e.target.value)} placeholder={`Write a title for ${p.name}...`} /></label>
                         <label>Caption / description<textarea rows="4" value={drafts[p.name].caption} onChange={(e) => updateDraft(p.name, "caption", e.target.value)} placeholder={`Write a caption specially for ${p.name}...`} /></label>
                         <label>Hashtags<input value={drafts[p.name].hashtags} onChange={(e) => updateDraft(p.name, "hashtags", e.target.value)} placeholder="#creator #content #yourtopic" /></label>
