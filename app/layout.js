@@ -1,17 +1,39 @@
-
 import "./globals.css";
 
 export const metadata = {
-  title: "ONE POST | One Upload. Multiple Platforms.",
+  metadataBase: new URL("https://one-post-zeta.vercel.app"),
+  title: {
+    default: "ONE POST | One Upload. Multiple Platforms.",
+    template: "%s | ONE POST",
+  },
   description:
-    "Manage and publish your social media content from one powerful dashboard.",
+    "Prepare, organize and manage your social media content from one workspace with ONE POST.",
   applicationName: "ONE POST",
   keywords: [
     "ONE POST",
-    "Social Media Publisher",
-    "Multi Platform Publishing",
-    "Social Media Management"
+    "social media management",
+    "multi-platform content planning",
+    "social media content workspace",
+    "post scheduling",
   ],
+  openGraph: {
+    type: "website",
+    url: "https://one-post-zeta.vercel.app",
+    siteName: "ONE POST",
+    title: "ONE POST | One Upload. Multiple Platforms.",
+    description:
+      "Prepare, organize and manage your social media content from one powerful workspace.",
+  },
+  twitter: {
+    card: "summary",
+    title: "ONE POST | One Upload. Multiple Platforms.",
+    description:
+      "Prepare, organize and manage your social media content from one powerful workspace.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export const viewport = {
@@ -26,5 +48,4 @@ export default function RootLayout({ children }) {
       <body>{children}</body>
     </html>
   );
-    }
-    
+}
