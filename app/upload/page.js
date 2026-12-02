@@ -14,7 +14,21 @@ const platforms = [
   { name: "Snapchat", slug: "snapchat", color: "#F5C518", hint: "Spotlight" },
 ];
 
-const blankDrafts = Object.fromEntries(platforms.map((p) => [p.name, { title: "", caption: "", hashtags: "" }]));
+const defaultRatio = {
+  Instagram: "9:16",
+  TikTok: "9:16",
+  YouTube: "9:16",
+  Facebook: "9:16",
+  LinkedIn: "16:9",
+  Pinterest: "2:3",
+  X: "16:9",
+  Threads: "9:16",
+  Snapchat: "9:16",
+};
+
+const ratioOptions = ["9:16", "16:9", "1:1", "4:5", "2:3"];
+
+const blankDrafts = Object.fromEntries(platforms.map((p) => [p.name, { title: "", caption: "", hashtags: "", ratio: defaultRatio[p.name] }]));
 
 export default function CreatePostPage() {
   const [selected, setSelected] = useState(["Instagram", "TikTok", "YouTube", "Facebook"]);
@@ -36,7 +50,7 @@ export default function CreatePostPage() {
       const raw = localStorage.getItem("one-post-composer-draft");
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed.drafts) setDrafts({ ...blankDrafts, ...parsed.drafts });
+        if (parsed.drafts) setDrafts(Object.fromEntries(platforms.map((p) => [p.name, { ...blankDrafts[p.name], ...(parsed.drafts[p.name] || {}) }])));
         if (Array.isArray(parsed.selected)) setSelected(parsed.selected);
         if (typeof parsed.intelligence === "boolean") setIntelligence(parsed.intelligence);
       }
@@ -126,6 +140,12 @@ export default function CreatePostPage() {
                     <details className="platform-draft" key={p.name} open={index === 0}>
                       <summary><span className="draft-platform-icon"><img src={`https://cdn.simpleicons.org/${p.slug}/${p.color.replace("#", "")}`} alt="" /></span><span><b>{p.name}</b><small>Unique title · caption · hashtags</small></span><em>EDIT CONTENT</em></summary>
                       <div className="draft-fields">
+                        <label>Video aspect ratio
+                          <select value={drafts[p.name].ratio || defaultRatio[p.name]} onChange={(e) => updateDraft(p.name, "ratio", e.target.value)}>
+                            {ratioOptions.map((ratio) => <option key={ratio} value={ratio}>{ratio}{ratio === "9:16" ? " · Vertical" : ratio === "16:9" ? " · Landscape" : ratio === "1:1" ? " · Square" : ratio === "4:5" ? " · Portrait" : " · Pin"}</option>)}
+                          </select>
+                        </label>
+                        <div className="field-foot">Suggested for {p.name}: {defaultRatio[p.name]}. Choose a different ratio if your content needs it. This sets your preference; it does not crop or convert the video yet.</div>
                         <label>Post title<input value={drafts[p.name].title} onChange={(e) => updateDraft(p.name, "title", e.target.value)} placeholder={`Write a title for ${p.name}...`} /></label>
                         <label>Caption / description<textarea rows="4" value={drafts[p.name].caption} onChange={(e) => updateDraft(p.name, "caption", e.target.value)} placeholder={`Write a caption specially for ${p.name}...`} /></label>
                         <label>Hashtags<input value={drafts[p.name].hashtags} onChange={(e) => updateDraft(p.name, "hashtags", e.target.value)} placeholder="#creator #content #yourtopic" /></label>
