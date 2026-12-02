@@ -1,16 +1,164 @@
-export const metadata = { title: "Create a post" };
+"use client";
 
-export default function Page() {
+import { useEffect, useMemo, useState } from "react";
+
+const platforms = [
+  { name: "Instagram", slug: "instagram", color: "#E4405F", hint: "Reels / posts" },
+  { name: "TikTok", slug: "tiktok", color: "#25F4EE", hint: "Short videos" },
+  { name: "YouTube", slug: "youtube", color: "#FF0033", hint: "Shorts / videos" },
+  { name: "Facebook", slug: "facebook", color: "#1877F2", hint: "Reels / posts" },
+  { name: "LinkedIn", slug: "linkedin", color: "#0A66C2", hint: "Professional posts" },
+  { name: "Pinterest", slug: "pinterest", color: "#BD081C", hint: "Video pins" },
+  { name: "X", slug: "x", color: "#FFFFFF", hint: "Posts / video" },
+  { name: "Threads", slug: "threads", color: "#FFFFFF", hint: "Threads posts" },
+  { name: "Snapchat", slug: "snapchat", color: "#F5C518", hint: "Spotlight" },
+];
+
+const blankDrafts = Object.fromEntries(platforms.map((p) => [p.name, { title: "", caption: "", hashtags: "" }]));
+
+export default function CreatePostPage() {
+  const [selected, setSelected] = useState(["Instagram", "TikTok", "YouTube", "Facebook"]);
+  const [drafts, setDrafts] = useState(blankDrafts);
+  const [media, setMedia] = useState(null);
+  const [mediaUrl, setMediaUrl] = useState("");
+  const [intelligence, setIntelligence] = useState(true);
+  const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    if (!media) { setMediaUrl(""); return; }
+    const url = URL.createObjectURL(media);
+    setMediaUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [media]);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("one-post-composer-draft");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed.drafts) setDrafts({ ...blankDrafts, ...parsed.drafts });
+        if (Array.isArray(parsed.selected)) setSelected(parsed.selected);
+        if (typeof parsed.intelligence === "boolean") setIntelligence(parsed.intelligence);
+      }
+    } catch {}
+  }, []);
+
+  const selectedPlatforms = useMemo(() => platforms.filter((p) => selected.includes(p.name)), [selected]);
+
+  function togglePlatform(name) {
+    setSelected((current) => current.includes(name) ? current.filter((item) => item !== name) : [...current, name]);
+    setSaved(false);
+  }
+
+  function updateDraft(name, field, value) {
+    setDrafts((current) => ({ ...current, [name]: { ...current[name], [field]: value } }));
+    setSaved(false);
+  }
+
+  function saveDraft() {
+    try {
+      localStorage.setItem("one-post-composer-draft", JSON.stringify({ drafts, selected, intelligence }));
+      setSaved(true);
+    } catch {
+      setSaved(false);
+      alert("Could not save this draft in your browser.");
+    }
+  }
+
+  function clearDraft() {
+    setDrafts(blankDrafts);
+    setSelected(["Instagram", "TikTok", "YouTube", "Facebook"]);
+    setMedia(null);
+    localStorage.removeItem("one-post-composer-draft");
+    setSaved(false);
+  }
+
   return (
-    <main className="container" style={{paddingTop:70,paddingBottom:90,maxWidth:760}}>
-      <a className="brand" href="/"><span>ONE</span> POST</a>
-      <section className="feature-card" style={{marginTop:45,padding:32}}>
-        <div className="eyebrow">WORKSPACE MODULE</div>
-        <h1 style={{font:"700 clamp(32px,5vw,46px) 'Space Grotesk'",marginTop:14}}>Create a post</h1>
-        <p style={{color:"var(--muted)",marginTop:14}}>Your post composer is being prepared. Secure media upload, storage and publishing will be enabled after the backend and platform integrations are configured.</p>
-        <div className="setup-note">This module is a preview and does not save or publish content yet.</div>
-        <a className="btn btn-primary" href="/dashboard" style={{marginTop:24}}>Back to dashboard</a>
-      </section>
+    <main className="composer-shell">
+      <header className="composer-header">
+        <a className="brand" href="/"><span>ONE</span> POST</a>
+        <div className="composer-header-right"><span className="online-dot" /> Creator workspace <a href="/dashboard">Dashboard ↗</a></div>
+      </header>
+
+      <div className="composer-wrap">
+        <div className="composer-intro">
+          <div><div className="eyebrow">MULTI-PLATFORM PUBLISHING WORKSPACE</div><h1>Create <span className="gradient-text">one post.</span></h1><p>Upload your media once, then customize a different title, caption and hashtags for every platform.</p></div>
+          <div className="composer-step"><span>01</span> CREATE POST <i /> <span>02</span> CUSTOMIZE <i /> <span>03</span> REVIEW</div>
+        </div>
+
+        <div className="composer-layout">
+          <section className="composer-main">
+            <div className="composer-card">
+              <div className="composer-card-heading"><div><span className="section-kicker">01 / MEDIA</span><h2>Upload photo or video</h2><p>Choose one file to use across your selected platforms.</p></div><span className="required-tag">MEDIA</span></div>
+              <label className="upload-dropzone" htmlFor="media-upload">
+                {mediaUrl ? (
+                  <div className="media-preview">
+                    {media?.type.startsWith("video/") ? <video src={mediaUrl} controls playsInline /> : <img src={mediaUrl} alt="Selected upload preview" />}
+                    <span className="replace-file">Change file</span>
+                  </div>
+                ) : (
+                  <><span className="upload-cloud">↑</span><strong>Click to upload or choose a file</strong><span>MP4, MOV, WEBM, JPG, PNG, WEBP</span><small>Your file will preview here before you continue.</small></>
+                )}
+                <input id="media-upload" type="file" accept="video/*,image/*" onChange={(e) => setMedia(e.target.files?.[0] || null)} />
+              </label>
+              {media && <div className="file-selected"><span>✓</span><div><b>{media.name}</b><small>{(media.size / (1024 * 1024)).toFixed(1)} MB · {media.type.startsWith("video/") ? "Video" : "Image"}</small></div><button type="button" onClick={() => setMedia(null)}>Remove</button></div>}
+              <p className="helper-note">Preview only: the selected file stays in this browser tab. Secure cloud upload and permanent media storage still need backend setup.</p>
+            </div>
+
+            <div className="composer-card">
+              <div className="composer-card-heading"><div><span className="section-kicker">02 / CHANNELS</span><h2>Choose your platforms</h2><p>Select every platform where you want to prepare this post.</p></div><button className="text-action" type="button" onClick={() => setSelected(selected.length === platforms.length ? [] : platforms.map((p) => p.name))}>{selected.length === platforms.length ? "Clear all" : "Select all 9"}</button></div>
+              <div className="platform-picker">
+                {platforms.map((p) => (
+                  <button type="button" key={p.name} className={selected.includes(p.name) ? "platform-choice active" : "platform-choice"} onClick={() => togglePlatform(p.name)} aria-pressed={selected.includes(p.name)}>
+                    <img src={`https://cdn.simpleicons.org/${p.slug}/${p.color.replace("#", "")}`} alt="" />
+                    <span><b>{p.name}</b><small>{p.hint}</small></span><i>{selected.includes(p.name) ? "✓" : "+"}</i>
+                  </button>
+                ))}
+              </div>
+              <div className="selection-count">{selected.length} of 9 platforms selected</div>
+            </div>
+
+            <div className="composer-card">
+              <div className="composer-card-heading"><div><span className="section-kicker">03 / PLATFORM CONTENT</span><h2>Customize each platform</h2><p>Every platform gets its own title, caption and hashtags.</p></div><span className="required-tag">{selected.length} DRAFTS</span></div>
+              {selectedPlatforms.length === 0 ? <div className="empty-platforms">Choose at least one platform above to see its content fields.</div> : (
+                <div className="platform-drafts">
+                  {selectedPlatforms.map((p, index) => (
+                    <details className="platform-draft" key={p.name} open={index === 0}>
+                      <summary><span className="draft-platform-icon"><img src={`https://cdn.simpleicons.org/${p.slug}/${p.color.replace("#", "")}`} alt="" /></span><span><b>{p.name}</b><small>Unique title · caption · hashtags</small></span><em>EDIT CONTENT</em></summary>
+                      <div className="draft-fields">
+                        <label>Post title<input value={drafts[p.name].title} onChange={(e) => updateDraft(p.name, "title", e.target.value)} placeholder={`Write a title for ${p.name}...`} /></label>
+                        <label>Caption / description<textarea rows="4" value={drafts[p.name].caption} onChange={(e) => updateDraft(p.name, "caption", e.target.value)} placeholder={`Write a caption specially for ${p.name}...`} /></label>
+                        <label>Hashtags<input value={drafts[p.name].hashtags} onChange={(e) => updateDraft(p.name, "hashtags", e.target.value)} placeholder="#creator #content #yourtopic" /></label>
+                        <div className="field-foot">Keep hashtags separated with spaces. Check each platform's own limits before publishing.</div>
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="composer-card intelligence-card">
+              <div className="intelligence-symbol">✦</div><div className="intelligence-copy"><span className="section-kicker">AI ASSISTANT</span><h2>Intelligence Mode</h2><p>Prepare platform-specific ideas and content drafts with AI when the AI service is connected.</p><span className="planned-label">AI CONNECTION NOT SET UP YET</span></div>
+              <button type="button" className={intelligence ? "toggle-switch on" : "toggle-switch"} onClick={() => setIntelligence(!intelligence)} aria-label="Toggle Intelligence Mode"><span /></button>
+            </div>
+
+            <div className="composer-actions"><button className="btn btn-quiet" type="button" onClick={clearDraft}>Clear draft</button><button className="btn btn-primary btn-large" type="button" onClick={saveDraft}>Save draft on this device ↗</button></div>
+            {saved && <div className="save-confirmation" role="status">✓ Draft saved in this browser. It has not been published.</div>}
+          </section>
+
+          <aside className="composer-aside">
+            <div className="aside-card sticky-card"><span className="section-kicker">POST SUMMARY</span><h3>Your content checklist</h3>
+              <div className="check-row"><span className={media ? "check-icon done" : "check-icon"}>{media ? "✓" : "1"}</span><div><b>Media added</b><small>{media ? media.name : "Upload a photo or video"}</small></div></div>
+              <div className="check-row"><span className={selected.length ? "check-icon done" : "check-icon"}>{selected.length ? "✓" : "2"}</span><div><b>Platforms selected</b><small>{selected.length} channel{selected.length === 1 ? "" : "s"}</small></div></div>
+              <div className="check-row"><span className="check-icon">3</span><div><b>Platform content</b><small>Separate title and hashtags per channel</small></div></div>
+              <div className="aside-divider" />
+              <div className="selected-mini-list">{selectedPlatforms.map((p) => <span key={p.name}><img src={`https://cdn.simpleicons.org/${p.slug}/${p.color.replace("#", "")}`} alt="" />{p.name}</span>)}</div>
+              <div className="aside-warning">Publishing is not active yet. Official account connections and platform API approvals are required before posts can be sent.</div>
+              <button className="btn btn-primary aside-save" type="button" onClick={saveDraft}>Save draft</button>
+            </div>
+          </aside>
+        </div>
+      </div>
     </main>
   );
 }
