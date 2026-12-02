@@ -38,6 +38,24 @@ const ratioOptions = {
   Snapchat: ["9:16"],
 };
 
+const destinationOptions = {
+  Instagram: ["Feed Post", "Reel", "Story"],
+  TikTok: ["Video Post"],
+  YouTube: ["Shorts", "Long Video"],
+  Facebook: ["Feed Post", "Reel", "Story"],
+  LinkedIn: ["Feed Post"],
+  Pinterest: ["Video Pin"],
+  X: ["Post"],
+  Threads: ["Post"],
+  Snapchat: ["Spotlight"],
+};
+
+const destinationLabel = (platform) => platform === "Instagram" || platform === "Facebook"
+  ? "Choose Feed Post, Reel or Story. Story publishing requires an eligible connected account and official API permissions."
+  : platform === "TikTok"
+    ? "TikTok video publishing is supported through its approved Content Posting API. Story publishing is not offered by this public integration."
+    : "Available publishing destination depends on this platform’s official API and account permissions.";
+
 const ratioLabel = (platform, ratio) => {
   if (platform === "YouTube" && ratio === "9:16") return "YouTube Shorts · 9:16 Vertical";
   if (platform === "YouTube" && ratio === "16:9") return "YouTube Long Video · 16:9 Landscape";
@@ -48,7 +66,7 @@ const ratioLabel = (platform, ratio) => {
   return "2:3 · Pinterest Pin";
 };
 
-const blankDrafts = Object.fromEntries(platforms.map((p) => [p.name, { title: "", caption: "", hashtags: "", ratio: defaultRatio[p.name] }]));
+const blankDrafts = Object.fromEntries(platforms.map((p) => [p.name, { title: "", caption: "", hashtags: "", ratio: defaultRatio[p.name], destination: destinationOptions[p.name][0] }]));
 
 export default function CreatePostPage() {
   const [selected, setSelected] = useState(["Instagram", "TikTok", "YouTube", "Facebook"]);
@@ -153,14 +171,14 @@ export default function CreatePostPage() {
             </div>
 
             <div className="composer-card">
-              <div className="composer-card-heading"><div><span className="section-kicker">03 / PLATFORM CONTENT</span><h2>Customize each platform</h2><p>Every platform gets its own title, caption and hashtags.</p></div><span className="required-tag">{selected.length} DRAFTS</span></div>
+              <div className="composer-card-heading"><div><span className="section-kicker">03 / PLATFORM CONTENT</span><h2>Customize each platform</h2><p>Every platform gets its own destination, title, caption and hashtags.</p></div><span className="required-tag">{selected.length} DRAFTS</span></div>
               {selectedPlatforms.length === 0 ? <div className="empty-platforms">Choose at least one platform above to see its content fields.</div> : (
                 <div className="platform-drafts">
                   {selectedPlatforms.map((p, index) => (
                     <details className="platform-draft" key={p.name} open={index === 0}>
-                      <summary><span className="draft-platform-icon"><img src={`https://cdn.simpleicons.org/${p.slug}/${p.color.replace("#", "")}`} alt="" /></span><span><b>{p.name}</b><small>Unique title · caption · hashtags</small></span><em>EDIT CONTENT</em></summary>
+                      <summary><span className="draft-platform-icon"><img src={`https://cdn.simpleicons.org/${p.slug}/${p.color.replace("#", "")}`} alt="" /></span><span><b>{p.name}</b><small>Destination · title · caption · hashtags</small></span><em>EDIT CONTENT</em></summary>
                       <div className="draft-fields">
-                        <label>Video aspect ratio
+                        <label>Publish destination\n                          <select value={drafts[p.name].destination || destinationOptions[p.name][0]} onChange={(e) => updateDraft(p.name, "destination", e.target.value)}>\n                            {destinationOptions[p.name].map((destination) => <option key={destination} value={destination}>{destination}</option>)}\n                          </select>\n                        </label>\n                        <div className="field-foot">{destinationLabel(p.name)}</div>\n                        <label>Video aspect ratio
                           <select value={drafts[p.name].ratio || defaultRatio[p.name]} onChange={(e) => updateDraft(p.name, "ratio", e.target.value)}>
                             {(ratioOptions[p.name] || ratioOptions.Instagram).map((ratio) => <option key={ratio} value={ratio}>{ratioLabel(p.name, ratio)}</option>)}
                           </select>
