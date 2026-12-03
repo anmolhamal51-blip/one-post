@@ -102,13 +102,17 @@ The Meta OAuth foundation is available on the `one-post-meta-integration` branch
 
 Add these to the hosting provider's server environment (Production, Preview, and Development as appropriate). Never add secrets with a `NEXT_PUBLIC_` prefix and never commit real values:
 
-- `META_APP_ID`
-- `META_APP_SECRET`
+- `META_APP_ID` — Facebook Login / Instagram app ID
+- `META_APP_SECRET` — Facebook Login / Instagram app secret
+- `THREADS_APP_ID` — Threads App ID from the Threads app settings
+- `THREADS_APP_SECRET` — Threads App Secret
 - `META_REDIRECT_URI` — exactly `https://YOUR_DOMAIN/api/meta/callback`
 - `META_GRAPH_VERSION` — currently defaults to `v27.0`
 - `META_TOKEN_ENCRYPTION_KEY` — 32 random bytes encoded as 64 hexadecimal characters
 - `SUPABASE_SERVICE_ROLE_KEY` — server-only; never expose it to browser code
 - `NEXT_PUBLIC_APP_URL` — canonical deployed site origin
+
+Use the dedicated Threads App ID and Threads App Secret for Threads OAuth. Do not substitute the Facebook Login credentials for the Threads-specific credentials.
 
 The existing public Supabase variables are also required:
 - `NEXT_PUBLIC_SUPABASE_URL`
