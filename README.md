@@ -93,3 +93,40 @@ The application code supports Supabase email/password authentication, Google OAu
 Cloud gallery files are stored in a private bucket under each authenticated user's ID. Storage policies restrict users to their own folder. The gallery uses local browser storage only when Supabase environment variables are absent; that fallback is not cloud storage.
 
 Important: this configures authentication and private media storage only. It does not yet connect official social platform publishing APIs, subscription payments, or a protected server-side dashboard. Do not describe those features as live until separately implemented and tested.
+
+## Meta account connection (Facebook, Instagram and Threads)
+
+The Meta OAuth foundation is available on the `one-post-meta-integration` branch. It adds a signed, short-lived OAuth state, server-side code exchange, encrypted token storage, and a connection settings page at `/connections`.
+
+### Server environment variables
+
+Add these to the hosting provider's server environment (Production, Preview, and Development as appropriate). Never add secrets with a `NEXT_PUBLIC_` prefix and never commit real values:
+
+- `META_APP_ID` — Facebook Login / Instagram app ID
+- `META_APP_SECRET` — Facebook Login / Instagram app secret
+- `THREADS_APP_ID` — Threads App ID from the Threads app settings
+- `THREADS_APP_SECRET` — Threads App Secret
+- `META_REDIRECT_URI` — exactly `https://YOUR_DOMAIN/api/meta/callback`
+- `META_GRAPH_VERSION` — currently defaults to `v27.0`
+- `META_TOKEN_ENCRYPTION_KEY` — 32 random bytes encoded as 64 hexadecimal characters
+- `SUPABASE_SERVICE_ROLE_KEY` — server-only; never expose it to browser code
+- `NEXT_PUBLIC_APP_URL` — canonical deployed site origin
+
+Use the dedicated Threads App ID and Threads App Secret for Threads OAuth. Do not substitute the Facebook Login credentials for the Threads-specific credentials.
+
+The existing public Supabase variables are also required:
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+
+### Database setup
+
+Run `supabase/meta-connections.sql` in the Supabase SQL Editor. The table has Row Level Security enabled and intentionally has no browser policies. Server routes validate the user's Supabase access token before using the server-only service-role key. Meta access tokens are encrypted before they are stored.
+
+### Meta app setup
+
+Create/configure a Meta app with the required Facebook Login, Instagram and Threads products. Register the exact callback URL above in each applicable OAuth product's valid redirect URI settings. Add only the permissions needed for the supported features and follow Meta's testing, review and account eligibility requirements. Facebook/Instagram and Threads use separate authorization flows even though they can be configured under one Meta app.
+
+### Current scope and limitations
+
+This stage connects and securely stores account authorization only. It does not yet publish posts, discover Facebook Pages or Instagram accounts, or implement Threads publishing. Those features need separate platform-specific API work and approved permissions. Do not mark a platform as publishing-ready until a real end-to-end test succeeds. A developer app and its permissions must be created and approved by an eligible account owner; do not bypass platform age or eligibility requirements.
+
