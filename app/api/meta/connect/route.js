@@ -12,9 +12,10 @@ export async function POST(request) {
     }
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-    const appId = process.env.META_APP_ID;
+    const appId = provider === "threads" ? process.env.THREADS_APP_ID : process.env.META_APP_ID;
+    const appSecret = provider === "threads" ? process.env.THREADS_APP_SECRET : process.env.META_APP_SECRET;
     const redirectUri = process.env.META_REDIRECT_URI;
-    if (!url || !anonKey || !appId || !redirectUri || !process.env.META_APP_SECRET) {
+    if (!url || !anonKey || !appId || !redirectUri || !appSecret) {
       return NextResponse.json({ error: "Meta connection is not configured on the server yet." }, { status: 503 });
     }
     const authorization = request.headers.get("authorization") || "";
