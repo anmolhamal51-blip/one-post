@@ -96,7 +96,7 @@ Important: this configures authentication and private media storage only. It doe
 
 ## Meta account connection (Facebook, Instagram and Threads)
 
-The Meta OAuth foundation is available on the `one-post-meta-integration` branch. It adds a signed, short-lived OAuth state, server-side code exchange, encrypted token storage, and a connection settings page at `/connections`.
+The Meta OAuth foundation is now included on `main`. It adds a signed, short-lived OAuth state, server-side code exchange, encrypted token storage, and a connection settings page at `/connections`. It still requires the server environment variables and the SQL setup below, plus Meta app configuration and review.
 
 ### Server environment variables
 

@@ -219,7 +219,7 @@ export default function CreatePostPage() {
               )}
             </div>
 
-            <div className="composer-card">
+            <div className="composer-card" id="quality-checker">
               <div className="composer-card-heading">
                 <div><span className="section-kicker">04 / PRE-PUBLISH REVIEW</span><h2>Post Quality Checker</h2><p>Check your draft before publishing. This is a content-readiness checklist, not a guarantee of reach or engagement.</p></div>
                 <span className="required-tag">{qualityScore}% READY</span>
