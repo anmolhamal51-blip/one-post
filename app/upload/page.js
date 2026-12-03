@@ -77,7 +77,7 @@ function buildQualityChecks({ media, selected, drafts }) {
   selected.forEach((name) => {
     const draft = drafts[name] || {};
     checks.push({ label: `${name}: caption added`, ok: Boolean(draft.caption?.trim()), detail: draft.caption?.trim() ? "Caption is ready" : "Add a caption before publishing" });
-    checks.push({ label: `${name}: hashtags formatted`, ok: !draft.hashtags?.trim() || draft.hashtags.trim().split(/\\s+/).every((tag) => tag.startsWith("#") && tag.length > 1), detail: !draft.hashtags?.trim() ? "Optional · no hashtags added" : draft.hashtags.trim().split(/\\s+/).every((tag) => tag.startsWith("#") && tag.length > 1) ? "Hashtags look correctly formatted" : "Each hashtag should start with # and be separated by spaces" });
+    checks.push({ label: `${name}: hashtags formatted`, ok: !draft.hashtags?.trim() || draft.hashtags.trim().split(/\s+/).every((tag) => tag.startsWith("#") && tag.length > 1), detail: !draft.hashtags?.trim() ? "Optional · no hashtags added" : draft.hashtags.trim().split(/\s+/).every((tag) => tag.startsWith("#") && tag.length > 1) ? "Hashtags look correctly formatted" : "Each hashtag should start with # and be separated by spaces" });
     checks.push({ label: `${name}: destination and ratio selected`, ok: Boolean(draft.destination && draft.ratio), detail: `${draft.destination || "No destination"} · ${draft.ratio || "No ratio"}` });
   });
   return checks;
