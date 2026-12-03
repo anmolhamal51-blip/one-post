@@ -5,7 +5,7 @@ import { getSupabaseBrowserClient } from "../../lib/supabase/client";
 
 const labels = {
   facebook: { title: "Facebook + Instagram", detail: "Connect a Facebook Page and an eligible Instagram professional account." },
-  threads: { title: "Threads", detail: "Authorize Threads separately using the same Meta developer app." },
+  threads: { title: "Threads", detail: "Authorize Threads separately using the Threads app credentials." },
 };
 
 export default function ConnectionsPage() {
@@ -14,6 +14,7 @@ export default function ConnectionsPage() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState("");
   const [loading, setLoading] = useState(true);
+  const [query, setQuery] = useState("");
 
   async function refresh() {
     const supabase = getSupabaseBrowserClient();
@@ -34,6 +35,10 @@ export default function ConnectionsPage() {
 
   useEffect(() => { refresh(); }, []);
 
+  useEffect(() => {
+    setQuery(new URLSearchParams(window.location.search).get("meta") || "");
+  }, []);
+
   async function connect(provider) {
     if (!session?.access_token) { setMessage("Please log in before connecting an account."); return; }
     setBusy(provider); setMessage("");
@@ -52,7 +57,7 @@ export default function ConnectionsPage() {
     }
   }
 
-  const query = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("meta") : "";
+
   const statusMessage = {
     connected: "Meta account connected. Token is stored encrypted on the server.",
     cancelled: "Authorization was cancelled.",
