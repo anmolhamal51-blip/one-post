@@ -19,7 +19,7 @@ export async function GET(request) {
 
   const admin = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
   const { data, error } = await admin.from("social_connections")
-    .select("provider,expires_at,scopes,updated_at")
+    .select("provider,expires_at,refresh_expires_at,external_user_id,scopes,updated_at")
     .eq("user_id", user.id);
   if (error) return NextResponse.json({ error: "Could not load connected accounts." }, { status: 500 });
   return NextResponse.json({ connections: data || [] });
