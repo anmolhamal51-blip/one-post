@@ -1,32 +1,85 @@
-const items = [
-  { icon: "＋", title: "Create a post", description: "Upload a video or image and prepare separate content for every channel.", href: "/upload", primary: true },
-  { icon: "▣", title: "Media library", description: "Your future home for saved photos and videos.", href: "/gallery" },
-  { icon: "◷", title: "Content calendar", description: "Plan your publishing dates and campaigns.", href: "/schedule" },
-  { icon: "▤", title: "Post history", description: "Review saved drafts and publishing activity.", href: "/history" },
+"use client";
+
+import styles from "./dashboard.module.css";
+
+const tools = [
+  { icon: "✦", title: "Create Post", text: "Upload once and prepare platform-specific captions.", href: "/upload", tone: "violet", action: "Start creating" },
+  { icon: "◈", title: "Post Quality Checker", text: "Review media selection, captions, hashtags and format choices.", href: "/upload#quality-checker", tone: "cyan", action: "Check a draft", tag: "READY" },
+  { icon: "▧", title: "Gallery", text: "Browse your saved creative assets and previews.", href: "/gallery", tone: "blue", action: "Open gallery" },
+  { icon: "▥", title: "Analytics", text: "A home for performance insights when platform data is connected.", href: "/history", tone: "green", action: "View activity", tag: "PLANNED" },
+  { icon: "◷", title: "Schedule", text: "Organize ideas and upcoming publishing dates.", href: "/schedule", tone: "orange", action: "Plan content" },
+  { icon: "⚙", title: "Settings", text: "Manage your workspace preferences.", href: "/login", tone: "pink", action: "Open settings", tag: "BASIC" },
+];
+
+const platforms = [
+  ["Instagram", "IG"], ["TikTok", "♪"], ["YouTube", "▶"], ["Facebook", "f"],
+  ["LinkedIn", "in"], ["Pinterest", "P"], ["X", "𝕏"], ["Threads", "@"], ["Snapchat", "S"],
 ];
 
 export default function DashboardPage() {
   return (
-    <main className="dashboard-shell">
-      <header className="dashboard-topbar">
-        <a className="brand" href="/"><span>ONE</span> POST</a>
-        <div><span className="online-dot" /> YOUR CREATOR WORKSPACE <a href="/">Home ↗</a></div>
-      </header>
-      <div className="dashboard-wrap">
-        <section className="dashboard-welcome">
-          <div><div className="eyebrow">YOUR CREATOR SPACE</div><h1>Make your next post <span className="gradient-text">count.</span></h1><p>One media upload. Separate content for every social channel. All organized in one place.</p></div>
-          <a className="btn btn-primary btn-large" href="/upload">＋ Create a post</a>
-        </section>
-        <section className="dashboard-quickstart">
-          <div className="quickstart-icon">▶</div><div><span className="section-kicker">START HERE</span><h2>Upload your video or photo</h2><p>Choose Instagram, TikTok, YouTube, Facebook and more. Add a unique title, caption and hashtags for each platform.</p></div><a href="/upload">Open composer →</a>
-        </section>
-        <div className="dashboard-section-title"><div><span className="section-kicker">YOUR TOOLS</span><h2>Workspace</h2></div><span>4 modules</span></div>
-        <section className="dashboard-tool-grid">
-          {items.map((item,index)=><a key={item.title} href={item.href} className={item.primary ? "dashboard-tool primary-tool" : "dashboard-tool"}><span className="tool-index">0{index+1}</span><span className="tool-icon">{item.icon}</span><h3>{item.title}</h3><p>{item.description}</p><b>Open tool ↗</b></a>)}
-        </section>
-        <section className="dashboard-platforms"><div><span className="section-kicker">MULTI-PLATFORM</span><h2>One post. Nine channels.</h2><p>Prepare content for all these platforms in one composer.</p></div><div className="dashboard-platform-list">{["Instagram","TikTok","YouTube","Facebook","LinkedIn","Pinterest","X","Threads","Snapchat"].map((name)=><span key={name}>{name}</span>)}</div></section>
-        <p className="dashboard-disclaimer">Workspace preview: drafts can currently be saved in this browser. Cloud media storage, account sign-in, AI generation and direct social publishing still require secure backend services and official platform approvals.</p>
-      </div>
+    <main className={styles.shell}>
+      <aside className={styles.sidebar}>
+        <a className={styles.logo} href="/"><span className={styles.logoMark}>↗</span><span>ONE <b>POST</b><small>Post smarter. Grow faster.</small></span></a>
+        <div className={styles.navLabel}>WORKSPACE</div>
+        <nav className={styles.nav}>
+          <a className={styles.active} href="/dashboard"><span>▦</span> Dashboard</a>
+          <a href="/upload"><span>＋</span> Create Post</a>
+          <a href="/upload#quality-checker"><span>✓</span> Quality Checker <i>NEW</i></a>
+          <a href="/gallery"><span>▧</span> Gallery</a>
+          <a href="/schedule"><span>◷</span> Content Calendar</a>
+          <a href="/history"><span>▤</span> Post History</a>
+        </nav>
+        <div className={styles.sidePromo}>
+          <div className={styles.crown}>♛</div><b>Premium is coming</b>
+          <p>Higher-resolution export and advanced tools will be introduced after secure payment setup.</p>
+          <span>PREMIUM · PLANNED</span>
+        </div>
+        <div className={styles.sideFoot}><span className={styles.logoMark}>↗</span><span>ONE POST<small>Creator workspace</small></span></div>
+      </aside>
+
+      <section className={styles.main}>
+        <header className={styles.topbar}>
+          <div className={styles.search}><span>⌕</span><input aria-label="Search workspace" placeholder="Search tools and features..." /></div>
+          <div className={styles.topActions}><span className={styles.status}><i /> Workspace preview</span><a className={styles.profile} href="/login"><span className={styles.avatar}>OP</span><span>Creator account<small>Sign in / Sign up</small></span><b>⌄</b></a></div>
+        </header>
+
+        <div className={styles.content}>
+          <section className={styles.hero}>
+            <div className={styles.heroText}>
+              <div className={styles.eyebrow}><i /> YOUR SOCIAL CONTENT WORKSPACE</div>
+              <h1>ONE <span>POST</span></h1>
+              <h2>Post smarter. <em>Grow faster.</em></h2>
+              <p>Create one post and prepare it for multiple social platforms with a focused creator workspace.</p>
+              <div className={styles.heroButtons}><a href="/upload" className={styles.primaryButton}>＋ Start creating <b>→</b></a><a href="/#features" className={styles.secondaryButton}>Explore features</a></div>
+            </div>
+            <div className={styles.heroArt} aria-hidden="true">
+              <div className={styles.glow} /><div className={styles.planet}>✦</div><div className={styles.floatIcon + " " + styles.insta}>◎</div><div className={styles.floatIcon + " " + styles.tiktok}>♪</div><div className={styles.floatIcon + " " + styles.youtube}>▶</div>
+              <div className={styles.artCard}><div className={styles.artOrb}>↗</div><b>CREATE</b><span>BEYOND LIMITS</span><small>ONE POST · ONE WORKSPACE</small></div>
+            </div>
+            <div className={styles.planCard}><div className={styles.planTop}><span>YOUR PLAN</span><b>FREE</b></div><h3>Free Plan</h3><p>Use the creator workspace at no cost.</p><div className={styles.planLine}><span>Available export limit</span><b>Up to 1080p</b></div><div className={styles.planBar}><i /></div><small>2K / 4K Premium access is not active yet.</small></div>
+          </section>
+
+          <div className={styles.sectionHead}><div><span>YOUR CREATOR TOOLS</span><h2>Everything in one place</h2></div><a href="/upload">Open composer ↗</a></div>
+          <section className={styles.toolGrid}>
+            {tools.map((tool, index) => <a href={tool.href} key={tool.title} className={styles.toolCard}>
+              <div className={styles.toolTop}><span className={styles[tool.tone]}>{tool.icon}</span>{tool.tag && <i>{tool.tag}</i>}</div>
+              <h3>{tool.title}</h3><p>{tool.text}</p><b>{tool.action} <span>→</span></b>
+            </a>)}
+          </section>
+
+          <section className={styles.platformPanel}>
+            <div><span className={styles.kicker}>ONE WORKFLOW · MULTIPLE CHANNELS</span><h2>Prepare content for your platforms</h2><p>Choose channels in the composer and customize each post before publishing.</p></div>
+            <div className={styles.platforms}>{platforms.map(([name, mark]) => <div key={name}><b>{mark}</b><span>{name}</span></div>)}</div>
+          </section>
+
+          <section className={styles.bottomGrid}>
+            <div className={styles.qualityPanel}><div className={styles.qualityIcon}>✓</div><div><span className={styles.kicker}>BEFORE YOU PUBLISH</span><h3>Check your post quality</h3><p>Review your selected media, captions, hashtags and platform settings.</p><a href="/upload">Open Quality Checker →</a></div></div>
+            <div className={styles.tipPanel}><span className={styles.kicker}>CREATOR TIP</span><h3>One upload. Different stories.</h3><p>Customize the caption and format for each audience instead of copying the same post everywhere.</p></div>
+          </section>
+          <footer className={styles.footer}>© {new Date().getFullYear()} ONE POST · Workspace preview. Direct publishing, cloud storage, analytics and AI enhancement require their respective secure integrations.</footer>
+        </div>
+      </section>
     </main>
   );
 }
