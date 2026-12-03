@@ -13,6 +13,10 @@ on conflict (id) do update set
   file_size_limit = 52428800,
   allowed_mime_types = excluded.allowed_mime_types;
 
+drop policy if exists "Users can view their own ONE POST media" on storage.objects;
+drop policy if exists "Users can upload their own ONE POST media" on storage.objects;
+drop policy if exists "Users can delete their own ONE POST media" on storage.objects;
+
 create policy "Users can view their own ONE POST media"
 on storage.objects for select to authenticated
 using (bucket_id = 'one-post-media' and (storage.foldername(name))[1] = auth.uid()::text);
