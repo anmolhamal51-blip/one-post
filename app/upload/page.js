@@ -38,6 +38,24 @@ const ratioOptions = {
   Snapchat: ["9:16"],
 };
 
+const destinationOptions = {
+  Instagram: ["Feed Post", "Reel", "Story"],
+  TikTok: ["Video Post"],
+  YouTube: ["Shorts", "Long Video"],
+  Facebook: ["Feed Post", "Reel", "Story"],
+  LinkedIn: ["Feed Post"],
+  Pinterest: ["Video Pin"],
+  X: ["Post"],
+  Threads: ["Post"],
+  Snapchat: ["Spotlight"],
+};
+
+const destinationLabel = (platform) => platform === "Instagram" || platform === "Facebook"
+  ? "Choose Feed Post, Reel or Story. Story publishing requires an eligible connected account and official API permissions."
+  : platform === "TikTok"
+    ? "TikTok video publishing is supported through its approved Content Posting API. Story publishing is not offered by this public integration."
+    : "Available publishing destination depends on this platform’s official API and account permissions.";
+
 const ratioLabel = (platform, ratio) => {
   if (platform === "YouTube" && ratio === "9:16") return "YouTube Shorts · 9:16 Vertical";
   if (platform === "YouTube" && ratio === "16:9") return "YouTube Long Video · 16:9 Landscape";
@@ -48,7 +66,22 @@ const ratioLabel = (platform, ratio) => {
   return "2:3 · Pinterest Pin";
 };
 
-const blankDrafts = Object.fromEntries(platforms.map((p) => [p.name, { title: "", caption: "", hashtags: "", ratio: defaultRatio[p.name] }]));
+const blankDrafts = Object.fromEntries(platforms.map((p) => [p.name, { title: "", caption: "", hashtags: "", ratio: defaultRatio[p.name], destination: destinationOptions[p.name][0] }]));
+
+
+function buildQualityChecks({ media, selected, drafts }) {
+  const checks = [
+    { label: "Media file selected", ok: Boolean(media), detail: media ? `${media.type.startsWith("video/") ? "Video" : "Image"} · ${(media.size / (1024 * 1024)).toFixed(1)} MB` : "Upload an image or video first" },
+    { label: "At least one platform selected", ok: selected.length > 0, detail: selected.length ? `${selected.length} platform(s) selected` : "Choose a destination platform" },
+  ];
+  selected.forEach((name) => {
+    const draft = drafts[name] || {};
+    checks.push({ label: `${name}: caption added`, ok: Boolean(draft.caption?.trim()), detail: draft.caption?.trim() ? "Caption is ready" : "Add a caption before publishing" });
+    checks.push({ label: `${name}: hashtags formatted`, ok: !draft.hashtags?.trim() || draft.hashtags.trim().split(/\\s+/).every((tag) => tag.startsWith("#") && tag.length > 1), detail: !draft.hashtags?.trim() ? "Optional · no hashtags added" : draft.hashtags.trim().split(/\\s+/).every((tag) => tag.startsWith("#") && tag.length > 1) ? "Hashtags look correctly formatted" : "Each hashtag should start with # and be separated by spaces" });
+    checks.push({ label: `${name}: destination and ratio selected`, ok: Boolean(draft.destination && draft.ratio), detail: `${draft.destination || "No destination"} · ${draft.ratio || "No ratio"}` });
+  });
+  return checks;
+}
 
 export default function CreatePostPage() {
   const [selected, setSelected] = useState(["Instagram", "TikTok", "YouTube", "Facebook"]);
@@ -78,6 +111,9 @@ export default function CreatePostPage() {
   }, []);
 
   const selectedPlatforms = useMemo(() => platforms.filter((p) => selected.includes(p.name)), [selected]);
+  const qualityChecks = useMemo(() => buildQualityChecks({ media, selected, drafts }), [media, selected, drafts]);
+  const qualityPassed = qualityChecks.filter((item) => item.ok).length;
+  const qualityScore = qualityChecks.length ? Math.round((qualityPassed / qualityChecks.length) * 100) : 0;
 
   function togglePlatform(name) {
     setSelected((current) => current.includes(name) ? current.filter((item) => item !== name) : [...current, name]);
@@ -153,13 +189,19 @@ export default function CreatePostPage() {
             </div>
 
             <div className="composer-card">
-              <div className="composer-card-heading"><div><span className="section-kicker">03 / PLATFORM CONTENT</span><h2>Customize each platform</h2><p>Every platform gets its own title, caption and hashtags.</p></div><span className="required-tag">{selected.length} DRAFTS</span></div>
+              <div className="composer-card-heading"><div><span className="section-kicker">03 / PLATFORM CONTENT</span><h2>Customize each platform</h2><p>Every platform gets its own destination, title, caption and hashtags.</p></div><span className="required-tag">{selected.length} DRAFTS</span></div>
               {selectedPlatforms.length === 0 ? <div className="empty-platforms">Choose at least one platform above to see its content fields.</div> : (
                 <div className="platform-drafts">
                   {selectedPlatforms.map((p, index) => (
                     <details className="platform-draft" key={p.name} open={index === 0}>
-                      <summary><span className="draft-platform-icon"><img src={`https://cdn.simpleicons.org/${p.slug}/${p.color.replace("#", "")}`} alt="" /></span><span><b>{p.name}</b><small>Unique title · caption · hashtags</small></span><em>EDIT CONTENT</em></summary>
+                      <summary><span className="draft-platform-icon"><img src={`https://cdn.simpleicons.org/${p.slug}/${p.color.replace("#", "")}`} alt="" /></span><span><b>{p.name}</b><small>Destination · title · caption · hashtags</small></span><em>EDIT CONTENT</em></summary>
                       <div className="draft-fields">
+                        <label>Publish destination
+                          <select value={drafts[p.name].destination || destinationOptions[p.name][0]} onChange={(e) => updateDraft(p.name, "destination", e.target.value)}>
+                            {destinationOptions[p.name].map((destination) => <option key={destination} value={destination}>{destination}</option>)}
+                          </select>
+                        </label>
+                        <div className="field-foot">{destinationLabel(p.name)}</div>
                         <label>Video aspect ratio
                           <select value={drafts[p.name].ratio || defaultRatio[p.name]} onChange={(e) => updateDraft(p.name, "ratio", e.target.value)}>
                             {(ratioOptions[p.name] || ratioOptions.Instagram).map((ratio) => <option key={ratio} value={ratio}>{ratioLabel(p.name, ratio)}</option>)}
@@ -175,6 +217,49 @@ export default function CreatePostPage() {
                   ))}
                 </div>
               )}
+            </div>
+
+            <div className="composer-card">
+              <div className="composer-card-heading">
+                <div><span className="section-kicker">04 / PRE-PUBLISH REVIEW</span><h2>Post Quality Checker</h2><p>Check your draft before publishing. This is a content-readiness checklist, not a guarantee of reach or engagement.</p></div>
+                <span className="required-tag">{qualityScore}% READY</span>
+              </div>
+              <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 18 }}>
+                <div style={{ fontSize: 32, fontWeight: 800, color: qualityScore === 100 ? "#4ade80" : "#a78bfa" }}>{qualityPassed}/{qualityChecks.length}</div>
+                <div style={{ flex: 1, height: 8, borderRadius: 99, background: "rgba(255,255,255,.09)", overflow: "hidden" }}>
+                  <div style={{ width: `${qualityScore}%`, height: "100%", borderRadius: 99, background: "linear-gradient(90deg,#22d3ee,#8b5cf6)" }} />
+                </div>
+              </div>
+              <div style={{ display: "grid", gap: 10 }}>
+                {qualityChecks.map((item) => (
+                  <div key={item.label} style={{ display: "flex", alignItems: "flex-start", gap: 10, padding: "11px 12px", borderRadius: 12, background: "rgba(255,255,255,.035)", border: "1px solid rgba(255,255,255,.07)" }}>
+                    <span style={{ color: item.ok ? "#4ade80" : "#fbbf24", fontWeight: 800 }}>{item.ok ? "✓" : "!"}</span>
+                    <div><b style={{ display: "block", fontSize: 13 }}>{item.label}</b><small style={{ opacity: .7 }}>{item.detail}</small></div>
+                  </div>
+                ))}
+              </div>
+              <p className="helper-note">The checker reviews file selection, captions, hashtag formatting, and selected formats. It does not inspect visual sharpness, audio quality, platform policy compliance, or predict views.</p>
+            </div>
+
+            <div className="composer-card">
+              <div className="composer-card-heading">
+                <div><span className="section-kicker">QUALITY MEMBERSHIP</span><h2>Upgrade your quality tools</h2><p>Keep essential checks free and reserve advanced enhancement tools for a future Pro plan.</p></div>
+                <span className="required-tag">PLANS</span>
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 14 }}>
+                <div style={{ border: "1px solid rgba(255,255,255,.12)", borderRadius: 14, padding: 16, background: "rgba(255,255,255,.025)" }}>
+                  <span className="section-kicker">FREE</span><h3 style={{ margin: "8px 0 4px" }}>Basic Quality</h3><div style={{ fontSize: 25, fontWeight: 800 }}>Free</div>
+                  <p style={{ opacity: .75, fontSize: 13 }}>Basic readiness checklist, caption check, hashtag format check and platform settings review.</p>
+                  <span className="planned-label">AVAILABLE</span>
+                </div>
+                <div style={{ border: "1px solid rgba(139,92,246,.55)", borderRadius: 14, padding: 16, background: "linear-gradient(145deg, rgba(99,102,241,.12), rgba(34,211,238,.05))" }}>
+                  <span className="section-kicker">ONE POST PRO</span><h3 style={{ margin: "8px 0 4px" }}>Advanced Quality</h3><div style={{ fontSize: 25, fontWeight: 800 }}>Coming soon</div>
+                  <p style={{ opacity: .75, fontSize: 13 }}>Planned: deeper media diagnostics, AI improvement suggestions and advanced export preparation.</p>
+                  <span className="planned-label">SUBSCRIPTION NOT ACTIVE</span>
+                  <button type="button" className="btn btn-primary" disabled style={{ width: "100%", marginTop: 14, opacity: .65, cursor: "not-allowed" }}>Pro subscription coming soon</button>
+                </div>
+              </div>
+              <p className="helper-note">No payment is collected and no paid plan is activated yet. A secure payment provider, server-side subscription verification, clear pricing and billing/cancellation flow must be configured before subscriptions can be sold.</p>
             </div>
 
             <div className="composer-card intelligence-card">
