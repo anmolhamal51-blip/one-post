@@ -19,8 +19,8 @@ export async function GET(request) {
   const state = verifyOAuthState(cookieState);
   if (!code || !state || searchParams.get("state") !== cookieState) return finish(request, "invalid_state");
 
-  const appId = process.env.META_APP_ID;
-  const appSecret = process.env.META_APP_SECRET;
+  const appId = state.provider === "threads" ? process.env.THREADS_APP_ID : process.env.META_APP_ID;
+  const appSecret = state.provider === "threads" ? process.env.THREADS_APP_SECRET : process.env.META_APP_SECRET;
   const redirectUri = process.env.META_REDIRECT_URI;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -56,8 +56,11 @@ export async function GET(request) {
       const longUrl = new URL("https://graph.threads.net/access_token");
       longUrl.searchParams.set("grant_type", "th_exchange_token");
       longUrl.searchParams.set("client_secret", appSecret);
-      longUrl.searchParams.set("access_token", shortToken.access_token);
-      const longResponse = await fetch(longUrl, { cache: "no-store" });
+      const longResponse = await fetch(longUrl, {
+        method: "GET",
+        headers: { Authorization: "Bearer " + shortToken.access_token },
+        cache: "no-store",
+      });
       const longToken = await longResponse.json();
       if (!longResponse.ok || !longToken.access_token) throw new Error("Threads long-lived token exchange failed.");
       tokenData = longToken;
