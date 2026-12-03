@@ -6,6 +6,7 @@ import { getSupabaseBrowserClient } from "../../lib/supabase/client";
 const labels = {
   facebook: { title: "Facebook + Instagram", detail: "Connect a Facebook Page and an eligible Instagram professional account." },
   threads: { title: "Threads", detail: "Authorize Threads separately using the Threads app credentials." },
+  tiktok: { title: "TikTok", detail: "Connect TikTok using Login Kit and request approved video publishing permissions." },
 };
 
 export default function ConnectionsPage() {
@@ -36,14 +37,16 @@ export default function ConnectionsPage() {
   useEffect(() => { refresh(); }, []);
 
   useEffect(() => {
-    setQuery(new URLSearchParams(window.location.search).get("meta") || "");
+    const params = new URLSearchParams(window.location.search);
+    setQuery(params.get("meta") || params.get("tiktok") || "");
   }, []);
 
   async function connect(provider) {
     if (!session?.access_token) { setMessage("Please log in before connecting an account."); return; }
     setBusy(provider); setMessage("");
     try {
-      const response = await fetch("/api/meta/connect", {
+      const endpoint = provider === "tiktok" ? "/api/tiktok/connect" : "/api/meta/connect";
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: { "content-type": "application/json", Authorization: "Bearer " + session.access_token },
         body: JSON.stringify({ provider }),
@@ -64,6 +67,11 @@ export default function ConnectionsPage() {
     invalid_state: "The security check expired. Please try again.",
     not_configured: "Server setup is incomplete. Ask the project administrator to finish the environment variables.",
     connection_failed: "Meta could not be connected. Check the app setup and permissions, then try again.",
+    tiktok_connected: "TikTok account connected. Tokens are encrypted and stored on the server.",
+    tiktok_cancelled: "TikTok authorization was cancelled.",
+    tiktok_invalid_state: "TikTok security check expired. Please try again.",
+    tiktok_not_configured: "TikTok server setup is incomplete.",
+    tiktok_connection_failed: "TikTok could not be connected. Check app setup and approved permissions.",
   }[query];
 
   return (
@@ -93,7 +101,7 @@ export default function ConnectionsPage() {
           })}
         </div>
         <div className="setup-note" style={{marginTop:22}}>
-          <strong>Important:</strong> Facebook and Instagram use the Meta Facebook Login flow here; Threads has its own authorization flow. Publishing is not enabled by this connection step alone. Meta app review, account eligibility, selected permissions and platform-specific publishing endpoints are still required.
+          <strong>Important:</strong> Facebook and Instagram use the Meta Facebook Login flow here; Threads has its own authorization flow. TikTok uses TikTok Login Kit. Account connection alone does not publish posts: each platform needs its approved publishing permissions and separate publishing implementation.
         </div>
         <p style={{marginTop:22,fontSize:12}}><a href="/dashboard">← Back to dashboard</a></p>
       </section>
