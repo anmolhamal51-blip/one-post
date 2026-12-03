@@ -196,7 +196,13 @@ export default function CreatePostPage() {
                     <details className="platform-draft" key={p.name} open={index === 0}>
                       <summary><span className="draft-platform-icon"><img src={`https://cdn.simpleicons.org/${p.slug}/${p.color.replace("#", "")}`} alt="" /></span><span><b>{p.name}</b><small>Destination · title · caption · hashtags</small></span><em>EDIT CONTENT</em></summary>
                       <div className="draft-fields">
-                        <label>Publish destination\n                          <select value={drafts[p.name].destination || destinationOptions[p.name][0]} onChange={(e) => updateDraft(p.name, "destination", e.target.value)}>\n                            {destinationOptions[p.name].map((destination) => <option key={destination} value={destination}>{destination}</option>)}\n                          </select>\n                        </label>\n                        <div className="field-foot">{destinationLabel(p.name)}</div>\n                        <label>Video aspect ratio
+                        <label>Publish destination
+                          <select value={drafts[p.name].destination || destinationOptions[p.name][0]} onChange={(e) => updateDraft(p.name, "destination", e.target.value)}>
+                            {destinationOptions[p.name].map((destination) => <option key={destination} value={destination}>{destination}</option>)}
+                          </select>
+                        </label>
+                        <div className="field-foot">{destinationLabel(p.name)}</div>
+                        <label>Video aspect ratio
                           <select value={drafts[p.name].ratio || defaultRatio[p.name]} onChange={(e) => updateDraft(p.name, "ratio", e.target.value)}>
                             {(ratioOptions[p.name] || ratioOptions.Instagram).map((ratio) => <option key={ratio} value={ratio}>{ratioLabel(p.name, ratio)}</option>)}
                           </select>
