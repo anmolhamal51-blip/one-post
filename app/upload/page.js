@@ -241,6 +241,27 @@ export default function CreatePostPage() {
               <p className="helper-note">The checker reviews file selection, captions, hashtag formatting, and selected formats. It does not inspect visual sharpness, audio quality, platform policy compliance, or predict views.</p>
             </div>
 
+            <div className="composer-card">
+              <div className="composer-card-heading">
+                <div><span className="section-kicker">QUALITY MEMBERSHIP</span><h2>Upgrade your quality tools</h2><p>Keep essential checks free and reserve advanced enhancement tools for a future Pro plan.</p></div>
+                <span className="required-tag">PLANS</span>
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 14 }}>
+                <div style={{ border: "1px solid rgba(255,255,255,.12)", borderRadius: 14, padding: 16, background: "rgba(255,255,255,.025)" }}>
+                  <span className="section-kicker">FREE</span><h3 style={{ margin: "8px 0 4px" }}>Basic Quality</h3><div style={{ fontSize: 25, fontWeight: 800 }}>Free</div>
+                  <p style={{ opacity: .75, fontSize: 13 }}>Basic readiness checklist, caption check, hashtag format check and platform settings review.</p>
+                  <span className="planned-label">AVAILABLE</span>
+                </div>
+                <div style={{ border: "1px solid rgba(139,92,246,.55)", borderRadius: 14, padding: 16, background: "linear-gradient(145deg, rgba(99,102,241,.12), rgba(34,211,238,.05))" }}>
+                  <span className="section-kicker">ONE POST PRO</span><h3 style={{ margin: "8px 0 4px" }}>Advanced Quality</h3><div style={{ fontSize: 25, fontWeight: 800 }}>Coming soon</div>
+                  <p style={{ opacity: .75, fontSize: 13 }}>Planned: deeper media diagnostics, AI improvement suggestions and advanced export preparation.</p>
+                  <span className="planned-label">SUBSCRIPTION NOT ACTIVE</span>
+                  <button type="button" className="btn btn-primary" disabled style={{ width: "100%", marginTop: 14, opacity: .65, cursor: "not-allowed" }}>Pro subscription coming soon</button>
+                </div>
+              </div>
+              <p className="helper-note">No payment is collected and no paid plan is activated yet. A secure payment provider, server-side subscription verification, clear pricing and billing/cancellation flow must be configured before subscriptions can be sold.</p>
+            </div>
+
             <div className="composer-card intelligence-card">
               <div className="intelligence-symbol">✦</div><div className="intelligence-copy"><span className="section-kicker">AI ASSISTANT</span><h2>Intelligence Mode</h2><p>Prepare platform-specific ideas and content drafts with AI when the AI service is connected.</p><span className="planned-label">AI CONNECTION NOT SET UP YET</span></div>
               <button type="button" className={intelligence ? "toggle-switch on" : "toggle-switch"} onClick={() => setIntelligence(!intelligence)} aria-label="Toggle Intelligence Mode"><span /></button>
