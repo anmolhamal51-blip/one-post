@@ -4,6 +4,7 @@ import styles from "./dashboard.module.css";
 
 const tools = [
   { icon: "✦", title: "Create Post", text: "Upload once and prepare platform-specific captions.", href: "/upload", tone: "violet", action: "Start creating" },
+  { icon: "🎬", title: "AH AI Video Studio", text: "Plan 2D + 3D stories, animated callouts and professional video scenes.", href: "/ai-studio", tone: "cyan", action: "Open Video Studio", tag: "NEW" },
   { icon: "◈", title: "Post Quality Checker", text: "Review media selection, captions, hashtags and format choices.", href: "/upload#quality-checker", tone: "cyan", action: "Check a draft", tag: "READY" },
   { icon: "▧", title: "Gallery", text: "Browse your saved creative assets and previews.", href: "/gallery", tone: "blue", action: "Open gallery" },
   { icon: "▥", title: "Analytics", text: "A home for performance insights when platform data is connected.", href: "/history", tone: "green", action: "View activity", tag: "PLANNED" },
@@ -25,6 +26,7 @@ export default function DashboardPage() {
         <nav className={styles.nav}>
           <a className={styles.active} href="/dashboard"><span>▦</span> Dashboard</a>
           <a href="/upload"><span>＋</span> Create Post</a>
+          <a href="/ai-studio"><span>🎬</span> AI Video Studio <i>NEW</i></a>
           <a href="/upload#quality-checker"><span>✓</span> Quality Checker <i>NEW</i></a>
           <a href="/gallery"><span>▧</span> Gallery</a>
           <a href="/schedule"><span>◷</span> Content Calendar</a>
